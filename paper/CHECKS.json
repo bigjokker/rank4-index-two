@@ -1,0 +1,108 @@
+{
+ "det23716": {
+  "det_G": 23716,
+  "T_preserves_G": true,
+  "T_maps_L1_onto_L2": true,
+  "T_maps_L2_onto_L1": false,
+  "T_integral": false,
+  "det_T": "1",
+  "T_order_up_to_sign": 3,
+  "T2_plus_T_plus_I_zero": true,
+  "T2_minus_T_plus_I_zero": false,
+  "T_action": {
+   "L1": [
+    "L2"
+   ],
+   "L2": [
+    "P"
+   ],
+   "P": [
+    "L1"
+   ],
+   "I": [
+    "I"
+   ],
+   "S": [
+    "S"
+   ]
+  },
+  "J_squared_is_minus_three": true,
+  "J_is_skew_adjoint": true,
+  "coordinate_bounds": [
+   [
+    2,
+    1,
+    0,
+    0
+   ],
+   [
+    2,
+    2,
+    0,
+    0
+   ],
+   [
+    3,
+    2,
+    1,
+    1
+   ],
+   [
+    3,
+    2,
+    1,
+    1
+   ]
+  ],
+  "enumeration_radius_needed": 3,
+  "Aut_P_order": 2,
+  "Aut_P_is_pm_I": true
+ },
+ "characteristic_counts": {
+  "odd": 120,
+  "nontrivial_even": 105,
+  "zero_component": 31
+ },
+ "pencil105": {
+  "det_identity": true,
+  "abs_det_R": "1",
+  "pd_inside_all": true,
+  "pd_outside_none": true,
+  "ten_quadratic_identities": true,
+  "D_squared": "105",
+  "alpha_over_alphabar_is_v_over_2": true,
+  "u_over_ubar_is_u2_over_2": true,
+  "alpha_times_u_conjugate_is_minus_v": true
+ },
+ "cs": {
+  "S_skew": true,
+  "S2_minus3I": true,
+  "Bpm_BpmT_12I": true
+ },
+ "reciprocal": {
+  "det_d": 576,
+  "schur": "11/3",
+  "c": [
+   6,
+   1,
+   2
+  ],
+  "u_max_is_3_over_11": true
+ },
+ "referee_additions": {
+  "pencil_projective_reflections": 2,
+  "product_trace": 82,
+  "common_marked_determinant": 12544,
+  "verified_parents": 2,
+  "cs_signed_permutations": [
+   24,
+   24
+  ],
+  "dyadic_residue_entries": 32,
+  "primitive_even_nonisometric_determinants": [
+   5329,
+   9409
+  ]
+ },
+ "code_sha256": "b051db9ef5cd6b0185d63bba2b64449a586b2cfdab90bce812a1b064da1e5b84"
+}

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the preprint below when using its classification, verifier or certificates."
+title: "Four-dimensional lattices with a common index-two sublattice and equal theta series"
+type: software
+authors:
+  - name: "bigjokker"
+version: "2026-11-30"
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: "Exact-arithmetic verifier and certificates for the preprint. MIT covers the code. CC BY 4.0 covers the manuscript, documentation and project-authored data."
+preferred-citation:
+  type: unpublished
+  authors:
+    - name: "bigjokker"
+  title: "Four-dimensional lattices with a common index-two sublattice and equal theta series"
+  year: 2026
+  notes: "Preprint, 30 November 2026 edition."

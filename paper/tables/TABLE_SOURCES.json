@@ -1,0 +1,35 @@
+{
+ "edition_files_sha256": {
+  "data/catalog.json.gz": "ee6127c30549ded48a636e74379eba82d91f3fe52890052cfc1ab1dce571b68e",
+  "data/transports.json.gz": "b9ac67dc74780879be6b54e4464d1e80d80137ef759f53042084b2fdec20403c",
+  "CASES.csv": "75197d397600275238a6d0b0108989142028934fa116b6ed5a88207ada592a80",
+  "reference_run.json": "161d8fde3190032e825edc5914f5335d0220f09f6df08015b7e7b250a5ee6dc9",
+  "SHA256SUMS": "d31f697672b37b115b02dad086c6bab534bdcb546716fd78dc1ccb337dc1b61d"
+ },
+ "totals": {
+  "faces_A4": 728,
+  "faces_D4": 2813,
+  "classes": 18,
+  "tree_roots": 157,
+  "first_shell": 127,
+  "proper_nodes": 12261,
+  "signed_fronts": 11018,
+  "singular_slices": 19964,
+  "finite_vectors": 623468,
+  "iso_leaves": 1109,
+  "sep_leaves": 6848,
+  "cs_leaves": 110,
+  "p105_leaves": 23,
+  "recip": 1,
+  "fibre_groups": 5527,
+  "strict_a4_nodes": 1483,
+  "strict_d4_nodes": 3655,
+  "total_nodes": 17399,
+  "damaged_rejected": 9,
+  "excluded": 184,
+  "iso_only": 78,
+  "family": 22,
+  "family105": 5
+ },
+ "code_sha256": "df06b59f1c4cd21c71a6c3b2611ac5b63c98a6872d9dc61f152752a0584d8b31"
+}

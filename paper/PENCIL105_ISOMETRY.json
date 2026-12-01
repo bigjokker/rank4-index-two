@@ -1,0 +1,54 @@
+{
+ "points": [
+  {
+   "s": 1,
+   "t": 1,
+   "positive_definite": true,
+   "members_isometric": true,
+   "theta_equal_through_200": true
+  },
+  {
+   "s": 2,
+   "t": 1,
+   "positive_definite": true,
+   "members_isometric": false,
+   "theta_equal_through_200": true
+  },
+  {
+   "s": 1,
+   "t": 0,
+   "positive_definite": true,
+   "members_isometric": false,
+   "theta_equal_through_200": true
+  },
+  {
+   "s": 1,
+   "t": -1,
+   "positive_definite": true,
+   "members_isometric": true,
+   "theta_equal_through_200": true
+  },
+  {
+   "s": 2,
+   "t": 3,
+   "positive_definite": true,
+   "members_isometric": false,
+   "theta_equal_through_200": true
+  },
+  {
+   "s": 1,
+   "t": 2,
+   "positive_definite": true,
+   "members_isometric": false,
+   "theta_equal_through_200": true
+  },
+  {
+   "s": 3,
+   "t": 1,
+   "positive_definite": true,
+   "members_isometric": false,
+   "theta_equal_through_200": true
+  }
+ ],
+ "code_sha256": "f835e1f578ce8301e0a5c053f29e3785c901812162d76fc80a2cff1fe8bdb286"
+}

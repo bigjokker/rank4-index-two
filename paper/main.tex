@@ -1,0 +1,533 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\input{tables/totals.tex}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\relint}{\operatorname{relint}}
+\newcommand{\status}[1]{\textsf{[#1]}}
+\newcommand{\pkg}[1]{\texttt{#1}}
+
+\title[Index-two neighbours with equal theta series]{Four-dimensional lattices with a common index-two sublattice and equal theta series}
+\author{\lowercase{bigjokker}}
+\date{Preprint, November 30, 2026}
+\thanks{The manuscript is licensed under Creative Commons Attribution 4.0 International.}
+
+\hypersetup{pdfauthor={bigjokker},pdftitle={Four-dimensional lattices with a common index-two sublattice and equal theta series}}
+\begin{document}
+
+\begin{abstract}
+Let $C$ and $F$ be lattices of rank four in a positive definite real quadratic space whose intersection $I=C\cap F$ has index two in both, so that $C$ and $F$ are Kneser $2$-neighbours. We show that if $C$ and $F$ have the same theta series, then either $C$ and $F$ are isometric, or a single linear map carries the pair, together with $I$, $C+F$ and the third lattice between $I$ and $C+F$, onto a member pair of the four-parameter family of Conway and Sloane or onto a member pair of an explicit two-parameter real pencil, with the metric carried to a model metric up to one positive scalar. The two family identities hold for every positive parameter value; we give complete proofs of both. The reduction uses Voronoi's theory of perfect forms in rank four and leads to $293$ marked cones; each cone is decided by an exact recursion on signed minima, and the resulting certificates are re-checked by an independent exact-arithmetic reader that accompanies the paper. For a nontrivial even half-characteristic ($a,b\ne0$ and $a\cdot b=0$ modulo $2$), vanishing is therefore explained by a member isometry or by one of the two families. A determinant-$23{,}716$ example shows that a member isometry need not come from an automorphism of the original lattice.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The problem}
+A lattice $L$ in a Euclidean space determines its theta series $\theta_L(t)=\sum_{x\in L}e^{-\pi t\,Q[x]}$ $(t>0)$, where $Q[x]=\langle x,x\rangle$; equivalently it determines the multiset of its vector norms. Non-isometric lattices with the same theta series exist in dimension $16$ \cite{Witt1941,Milnor1964}, $12$ (Kneser \cite{Kneser1967}), $8$ (Kitaoka \cite{Kitaoka1977}) and $4$ (Schiemann \cite{Schiemann1990}), and positive definite forms of dimension at most three are determined by their theta series \cite{Watson1979,Schiemann1997}. Watson credits Delone for the binary result \cite{Watson1980}. Schiemann's two even quaternary forms have determinant $1729$, and among even quaternary forms of determinant at most $3000$ they are the only pair with equal representation numbers \cite[p.~372]{Schiemann1990}. Shiota \cite[Remark 4.2]{Shiota1991} found a pair of determinant $151^2$ among the norm forms of a definite quaternion algebra, and Earnest and Nipp \cite{EarnestNipp1991} gave a further pair of discriminant $7^2\cdot1729$. Conway and Sloane \cite{ConwaySloane1992} found a four-parameter real family of isospectral pairs, containing the pairs of Schiemann and of Earnest and Nipp \cite[remark (iii)]{ConwaySloane1992}, and reported two-parameter families with square determinants, one of them given explicitly \cite[remark (x)]{ConwaySloane1992}. Cerviño and Hein \cite{CervinoHein2011} proved that the two members of the four-parameter family are non-isometric whenever the four parameters are pairwise different. For a survey of the problem for flat tori, including these four-dimensional examples and the open questions about the number of mutually isospectral non-isometric tori in dimension four, see \cite[\S\S4.2--4.3, 6]{NilssonRowlettRydell}.
+
+This paper studies four-dimensional pairs in the special position of Kneser neighbours \cite{Kneser1957}: two lattices whose intersection has index two in each. Throughout, $V$ is a real vector space of dimension four with a positive definite inner product, and a lattice means a discrete subgroup of rank four.
+
+\subsection{Main result}
+For lattices $C\neq F$ with $[C:C\cap F]=[F:C\cap F]=2$ put $I=C\cap F$ and $S=C+F$. Then $S/I\cong(\Z/2)^2$, so there are exactly three lattices strictly between $I$ and $S$: $C$, $F$ and a third lattice $P$ (Lemma~\ref{lem:configuration}). We call $(C,F)$ a \emph{marked pair} and $(C,F,I,S,P)$ its \emph{configuration}.
+
+\begin{theorem}\label{thm:main}
+Let $C,F\subset V$ be lattices with $[C:C\cap F]=[F:C\cap F]=2$. If $\theta_C=\theta_F$, then at least one of the following holds.
+\begin{enumerate}[label=(\roman*)]
+\item $C$ and $F$ are isometric.
+\item \emph{(Conway--Sloane.)} There are $c>0$ and a linear isomorphism $\phi:V\to\R^4$ such that $\{\phi C,\phi F\}=\{L^+,L^-\}$, the model lattices of Section~\ref{sec:cs}, and $Q[x]=c\sum_{i}w_i\,(\phi x)_i^2/12$ with all $w_i>0$.
+\item \emph{(The $105$ pencil.)} There are $c>0$, real $s,t$ with $sA+tX$ positive definite, and a linear isomorphism $\phi:V\to\R^4$ such that $\{\phi C,\phi F\}=\{\Z^4,R\Z^4\}$ and $Q[x]=c\,(sA+tX)[\phi x]$, with $A,X,R$ as in Section~\ref{sec:105}.
+\end{enumerate}
+In (ii) and (iii) the same $\phi$ carries $I$, $S$ and $P$ to the corresponding lattices of the model. Conversely, every pair in (ii) or (iii) has equal theta series. The alternatives can overlap. The common positive scale $c$ can be absorbed into the family parameters.
+\end{theorem}
+
+The positive definite region in (iii) is $s>0$, $(5-\sqrt{105})/2<t/s<(5+\sqrt{105})/2$ (Theorem~\ref{thm:105}). Because the configuration is determined by the unordered pair, the statement that $\phi$ carries $I$, $S$ and $P$ adds no hypothesis; it records what the certificates verify.
+
+\subsection{Half-integral characteristics}
+The question arose from a vanishing problem for theta characteristics. For a lattice $P$ with Gram matrix $G$ in a basis, and $a,b\in\F_2^4\setminus\{0\}$ with $a\cdot b=0$, put
+\[
+S_G[a,b](t)=\sum_{y\in\Z^4}(-1)^{b\cdot y}\,e^{-\pi t\,G[y+a/2]} .
+\]
+This is the real signed specialization of the Riemann theta function with characteristics \cite[\S21.2(ii)]{DLMFtheta}, up to a constant phase. Here $a,b$ are represented by $0/1$ vectors. The other characteristics can be decided directly. If $a\cdot b=1$ modulo $2$, the involution $y\mapsto-y-a$ preserves the norm and reverses the sign, so the series vanishes for every $G$. If $b=0$ every term is positive. If $a=0$ the limit as $t\to\infty$ is $1$. Of the $256$ choices, $120$ are odd, $31$ have $a=0$ or $b=0$, and the remaining $105$ are the subject of this application.
+
+Proposition~\ref{prop:characteristics} identifies $S_G[a,b]$ with $\theta_{L_1}-\theta_{L_2}$ for a marked pair whose third lattice is $P$, and every marked pair arises this way. Theorem~\ref{thm:main} therefore says that a vanishing $S_G[a,b]$ in rank four has isometric members or is a marked Conway--Sloane or $105$ configuration. An automorphism of $P$ that exchanges the two members gives a member isometry, but the converse fails: Example~\ref{ex:23716} is a lattice of determinant $23{,}716$ with $\Aut(P)=\{\pm1\}$ and $S_G[a,b]\equiv0$, explained by a member isometry that is not integral on $P$.
+
+\subsection{What is proved, and how}
+Table~\ref{tab:status} separates three kinds of ingredients: standard theory that we cite, statements proved by hand in this paper, and statements established by an exact computation whose certificates are re-checked by the accompanying reader (Appendix~\ref{app:repro}).
+
+\begin{table}[ht]
+\small
+\begin{tabular}{p{6.3cm}p{2.9cm}p{3.6cm}}
+\toprule
+Ingredient & Status & Where\\
+\midrule
+Voronoi reduction; the two perfect forms $A_4$, $D_4$ in rank four & standard, cited & \S\ref{sec:voronoi}; \cite{Voronoi1908,KorkineZolotarev1877,Martinet2003,Schurmann2009}\\
+Conway--Sloane Theorem 1 & published, cited; proof written out & \S\ref{sec:cs}; \cite{ConwaySloane1992}\\
+Poisson summation for lattices & standard & \S\ref{sec:reciprocal}\\
+Configuration and characteristic correspondence & proved here & \S\ref{sec:setting}\\
+The $105$ pencil identity & proved here & \S\ref{sec:105}\\
+Front lemma, fibre cancellation, tree coverage & proved here & \S\ref{sec:fronts}\\
+Box lemmas for the $A_4$ and $D_4$ interiors & proved here & \S\ref{sec:strict}\\
+$\NFacesAFour$ and $\NFacesDFour$ positive faces, $\NClasses$ classes, $293$ marked cones & computation, re-checked & \S\ref{sec:cells}, App.~\ref{app:repro}\\
+$\NFirstShell$ first-shell exclusions & computation, re-checked & \S\ref{sec:firstshell}\\
+$\NTreeRoots$ proper-cell trees ($\NProperNodes$ nodes), strict charts ($\NStrictAFourNodes$ and $\NStrictDFourNodes$ nodes) & computation, re-checked & \S\S\ref{sec:fronts}--\ref{sec:strict}, App.~\ref{app:repro}\\
+The exceptional reciprocal pencil & short computation by hand & \S\ref{sec:reciprocal}\\
+\bottomrule
+\end{tabular}
+\caption{Status of the ingredients.}\label{tab:status}
+\end{table}
+
+\subsection{Attribution}\label{sec:attribution}
+The four-parameter family is due to Conway and Sloane \cite{ConwaySloane1992}. It includes Schiemann's determinant-$1729$ pair. The determinant-$23{,}716$ example and its order-three coset bijection appeared in the project's September 2026 archive \cite{Archive23716}. Here we identify their place in Theorem~\ref{thm:main}.
+
+For the $105$ pencil there are two distinct questions about earlier work. In remark~(x) of \cite{ConwaySloane1992} the printed pencil has determinant $(a^2-90b^2)^2$. A rational congruence $U$ of whole pencils, after an invertible rational linear substitution $(a,b)=M(s,t)$, would imply the polynomial identity
+\[
+8\det(U)(20s^2+5st-t^2)=\pm(a^2-90b^2).
+\]
+Scaling and rational change of binary variables preserve the square class of the discriminant. Here $105$ and $360$ have different square classes. This argument distinguishes the two whole pencils. At rational points the placement question is separate (Remark~\ref{rem:published}).
+
+The additional families mentioned in the same paper have no printed matrices there. The relation of the $105$ pencil to those families and to Schiemann's unpublished list remains open. Two primitive even nonisometric examples that can be compared directly are at $(s,t)=(3,17)/4$ and $(3,1)/4$, of determinant $73^2$ and $97^2$. At $73^2$ the upper triangles of the two Grams, read row by row, are
+\[
+(6,10,5,2,26,8,-5,12,15,42),\qquad (6,-3,5,10,12,-15,10,26,-13,52).
+\]
+An identification of an individual pair would establish overlap at that point. Identifying a whole marked pencil requires the parameter dependence and a common transport of the member lattices.
+
+\section{Marked pairs and characteristics}\label{sec:setting}
+
+\begin{lemma}\label{lem:configuration}
+Let $C\ne F$ be lattices with $I=C\cap F$ of index two in both, and $S=C+F$.
+\begin{enumerate}[label=(\alph*)]
+\item $S/I\cong(\Z/2)^2$, and the lattices strictly between $I$ and $S$ are $C$, $F$ and $P=I+\Z\,(c+f)$ for any $c\in C\setminus I$, $f\in F\setminus I$.
+\item In a basis of $I$ there are unique classes $p\ne q$ in $(I/2I)\setminus\{0\}$ with $C=I+\Z\,p/2$ and $F=I+\Z\,q/2$, and $P=I+\Z\,(p+q)/2$.
+\item $2C=2I\sqcup(p+2I)$ and $2F=2I\sqcup(q+2I)$. Hence $\theta_C=\theta_F$ if and only if the cosets $p+2I$ and $q+2I$ have the same norm distribution; in these doubled coordinates a norm is four times the corresponding member norm.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $2C\subset I$ and $2F\subset I$, $S/I$ is an elementary abelian $2$-group generated by the images of $C$ and $F$, each of order two; $C\ne F$ makes them independent, so $S/I\cong(\Z/2)^2$ and its three subgroups of order two give (a). For (b), an index-two overlattice of $I$ inside $\tfrac12 I$ is $I+\Z\,x/2$ with $x\in I\setminus 2I$, and $x$ is determined modulo $2I$. Part (c) follows by doubling, and the common part $2I$ contributes equally to both series.
+\end{proof}
+
+\begin{proposition}\label{prop:characteristics}
+Let $P$ have Gram matrix $G$ in a basis, and let $a,b\in\F_2^4\setminus\{0\}$ with $a\cdot b=0$. Put $K=\{y\in\Z^4: b\cdot y\equiv0\pmod2\}$, choose $t_0\in\Z^4\setminus K$, and set $L_1=K+\Z\,a/2$, $L_2=K+\Z\,(a/2+t_0)$, where $a$ is read as a $0/1$ vector.
+\begin{enumerate}[label=(\alph*)]
+\item $S_G[a,b]=\theta_{L_1}-\theta_{L_2}$, the pair $(L_1,L_2)$ is a marked pair with intersection $K$, and its third lattice is $P$.
+\item Conversely, every marked pair $(C,F)$ with third lattice $P$ arises from exactly one pair $(a\bmod 2P,\,b)$ in this way, up to the order of $C$ and $F$.
+\item In terms of $K$, the marked pairs correspond bijectively to the $105$ choices of an index-two overlattice $P$ of $K$ inside $\tfrac12K$ and a nonzero class $a\in K/2P$: $15\times7=105$, the number of unordered pairs of distinct nonzero classes in $K/2K$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Split the sum over $y$ according to $b\cdot y$. Terms with $y\in K$ have sign $+1$ and give $\sum_{y\in K}e^{-\pi tG[y+a/2]}=\theta_{a/2+K}$; terms with $y\in t_0+K$ give $-\theta_{a/2+t_0+K}$. Since $a\cdot b=0$, $a\in K$, and $2t_0\in K$; hence $L_1=K\sqcup(a/2+K)$ and $L_2=K\sqcup(a/2+t_0+K)$ are lattices containing $K$ with index two, and $\theta_{L_1}-\theta_{L_2}=\theta_{a/2+K}-\theta_{a/2+t_0+K}$. Their sum contains $a/2$ and $t_0$, and the third lattice is $K+\Z t_0=P$. For (b), given $(C,F)$ with $I=C\cap F$, $C=I+\Z p/2$, $F=I+\Z q/2$, $P=I+\Z(p+q)/2$, let $b$ be the character of $P$ with kernel $I$ and $a=p$. Then $q-p\in 2P\setminus 2I$, so $q\equiv p\pmod{2P}$, $a\notin 2P$, and $(a,b)$ reconstructs $\{C,F\}$; exchanging $C$ and $F$ replaces $a$ by $q\equiv a$. For (c), each of the $15$ index-two overlattices $P$ contributes the $7$ nonzero classes of $K/2P$, and different $(P,a)$ give different unordered pairs.
+\end{proof}
+
+The package checks (a)--(c) on all $105$ labels in both directions with Hermite normal forms (Appendix~\ref{app:repro}). In the doubled coordinates $z=2y+a$ one has $G[y+a/2]=G[z]/4$.
+
+\begin{remark}[Member isometry and parent automorphisms]\label{rem:symmetry}
+If $g\in\Aut(P)$ preserves $K$ and exchanges the cosets $a/2+K$ and $a/2+t_0+K$, it restricts to an isometry $L_1\to L_2$ fixing $K$ and $P$. Theorem~\ref{thm:main}(i) provides only an isometry $L_1\to L_2$; it may move $P$, and it need not be integral on $P$. Precisely, an isometry $s$ with $sL_1=L_2$ comes from an automorphism of $P$ exchanging the two cosets if and only if $sP=P$: then $sK=s(L_1\cap P)=L_2\cap P=K$. If $s$ fixes $K$ and $L_1+L_2$, it permutes the three intermediate lattices, either as a transposition fixing $P$ or as the $3$-cycle $L_1\mapsto L_2\mapsto P\mapsto L_1$; Example~\ref{ex:23716} realizes the $3$-cycle.
+\end{remark}
+
+\begin{example}[Determinant $23{,}716$]\label{ex:23716}
+Let
+\[
+G=\begin{pmatrix}12&12&-4&-1\\12&16&-6&2\\-4&-6&28&-14\\-1&2&-14&28\end{pmatrix},\qquad a=(0,1,0,0),\quad b=(1,0,0,0).
+\]
+In the notation of the archived construction \cite[\S4 of the accompanying paper]{Archive23716}, the map below is $T=V^{-1}R_{\rm old}^{-1}V$, where $V$ is its embedding and $R_{\rm old}$ its ambient rotation. One has $\det G=23{,}716$. A complete enumeration of the integral matrices preserving $G$ gives $\Aut(P)=\{\pm I\}$, so no automorphism of $P$ exchanges the two cosets. The matrix
+\[
+T=\begin{pmatrix}-2&-2&0&0\\ 3/2&1&0&0\\0&0&-1&1\\0&0&-1&0\end{pmatrix}
+\]
+satisfies $T^{\mathsf T}GT=G$, $T^2+T+I=0$, maps $L_1$ onto $L_2$, and is not integral. Hence $\theta_{L_1}=\theta_{L_2}$ in every degree, $S_G[a,b]\equiv0$, and the vanishing is an instance of Theorem~\ref{thm:main}(i). A complete enumeration in the member bases gives exactly the two isometries $\pm T$ from $L_1$ to $L_2$, and neither is integral on $P$. The map $T$ fixes $K$ and $L_1+L_2$ and permutes the three intermediate lattices cyclically, $L_1\mapsto L_2\mapsto P\mapsto L_1$. On the rational span $P\otimes_\Z\Q$, the operator $J=2T+I$ satisfies $J^2=-3I$ and is skew-adjoint for $G$. This gives the rational span the structure of a Hermitian plane over $\Q(\sqrt{-3})$. The three lattices form an orbit under $T$. In the cell decomposition of Section~\ref{sec:cells} this pair lies in the interior of the $D_4$ domain, in the mark orbit of size $48$. (Checks: \pkg{walkthroughs.parent23716} in the reference run, which contains both enumerations; a separate exact recheck of $\det G$, of $\Aut(P)$ and of the action of $T$ is given in \pkg{paper/tools/check\_paper\_facts.py}.)
+\end{example}
+
+\section{The two families}\label{sec:families}
+
+\subsection{The Conway--Sloane family}\label{sec:cs}
+Let
+\[
+S_0=\begin{pmatrix}0&-1&-1&-1\\1&0&1&-1\\1&-1&0&1\\1&1&-1&0\end{pmatrix},\qquad B_\pm=\pm3I+S_0 .
+\]
+For $w=(w_1,\dots,w_4)$ with $w_i>0$ let $\R^4$ carry the metric $\operatorname{diag}(w)/12$, and let $L^\pm=B_\pm^{\mathsf T}\Z^4$ be the lattices spanned by the rows of $B_\pm$.
+
+\begin{theorem}[Conway--Sloane {\cite[Theorem 1]{ConwaySloane1992}}]\label{thm:cs}
+$\theta_{L^+}=\theta_{L^-}$ for every $w$ with positive entries.
+\end{theorem}
+
+The coordinates above are those of \cite[\S2]{ConwaySloane1992}: the ordered orthogonal axes $(e_\infty,e_0,e_1,e_2)$ with squared norms $a/12,b/12,c/12,d/12$ and generators the rows of $\pm3I+S_0$. We read the theorem in the authors' manuscript copy, whose title page identifies the 1992 publication. For completeness we give a complete proof in these coordinates. The bijection is the one stated in \cite{ConwaySloane1992}, ``changing the sign of the first coordinate \dots\ that is divisible by $3$''; the argument below, by congruences modulo $12$, differs from the authors' sketch.
+
+\begin{proof}
+$S_0^{\mathsf T}=-S_0$ and $S_0^2=-3I$ give $B_\pm B_\pm^{\mathsf T}=12I$, so an integral column $x$ lies in $L^\sigma$ if and only if $B_\sigma x\equiv0\pmod{12}$. Every row of $B_\pm$ is odd in each coordinate, so a vector of $L^\sigma$ has four coordinates of one parity. Modulo $3$ both conditions read $S_0x\equiv0$, whose solutions are $(v-u,u,v,-u-v)$, $u,v\in\F_3$; every solution has a coordinate divisible by $3$ (exactly one, if the solution is nonzero). For $x\in L^\sigma$ let $j$ be the first index with $3\mid x_j$ and put $y=x-2x_je_j$. Then $y\equiv x\pmod 3$, and modulo $4$, $B_{-\sigma}y\equiv2x-2x_j\mathbf 1\equiv0$, using $B_\sigma x\equiv0\pmod4$, the oddness of the columns of $B_{-\sigma}$ and the common parity of the coordinates. So $y\in L^{-\sigma}$; the same index is selected on return, so $x\mapsto y$ is an involution exchanging $L^+$ and $L^-$, and it preserves every squared coordinate. Hence it preserves the norm for every diagonal metric.
+\end{proof}
+
+Since $B_+-B_-=6I$, a vector of either member also lies in the other exactly when its four coordinates are even. Both lattices contain an odd generator. Their intersection therefore has index two in each. The third lattice has column basis $N=(2S_0)^{\mathsf T}$. In this parent basis the Gram is $N^{\mathsf T}\operatorname{diag}(w)N/12$ and the characteristic is $a=b=(1,1,1,1)$. Among the signed coordinate permutations, $24$ preserve the two lattices in order and $24$ exchange them, with the weights relabelled by the coordinate permutation \cite[remark (ii)]{ConwaySloane1992}. A \emph{marked Conway--Sloane configuration} uses these lattices with nonnegative diagonal weights on the generating rays of a cone and positive weights on its relative interior. At $w=(1,2,8,24)$ the member determinant is $384$. The package checks the identity on all $144$ residue classes of each member modulo $12$.
+
+For Schiemann's example take $w=(1,7,13,19)$, as in \cite[remark (iii)]{ConwaySloane1992}. The two row-basis Grams $B_\pm\operatorname{diag}(w)B_\pm^{\mathsf T}/12$ have determinant $1729$. Their first four occupied nonzero squared norms are $4,8,10,12$, with multiplicities $2,4,6,10$. The sign change in the proof above pairs every shell at these weights.
+
+\subsection{The $105$ pencil}\label{sec:105}
+Let
+\[
+A=\begin{pmatrix}8&2&1&-3\\2&12&5&-1\\1&5&16&3\\-3&-1&3&22\end{pmatrix},\quad
+X=\begin{pmatrix}0&2&1&1\\2&4&1&-1\\1&1&0&3\\1&-1&3&6\end{pmatrix},\quad
+2R=\begin{pmatrix}0&2&0&-2\\-1&-1&1&-2\\1&-1&-1&0\\-1&1&-1&0\end{pmatrix},
+\]
+and $L_1=\Z^4$, $L_2=R\Z^4$. One has $|\det R|=1$ and $\det(sA+tX)=64\,(20s^2+5st-t^2)^2$.
+
+\begin{theorem}\label{thm:105}
+There is a parameter-independent bijection $L_1\to L_2$ preserving both $A[x]$ and $X[x]$. Consequently $\theta_{L_1}=\theta_{L_2}$ for the metric $sA+tX$ whenever it is positive definite, that is for $s>0$ and $(5-\sqrt{105})/2<t/s<(5+\sqrt{105})/2$.
+\end{theorem}
+
+\begin{proof}[Proof (field norm)]
+Let $u^2=u-2$, $v^2=v-4$ and $E=\Q(u,v)=\Q(\sqrt{-7},\sqrt{-15})$, of degree four with basis $1,u,v,uv$; complex conjugation sends $u,v$ to $1-u,1-v$. Put $D=(2u-1)(2v-1)$, so $D^2=105$, and for $z\in E$ write $z\bar z=p+qD$ with $p,q\in\Q$. Let $B$ be the matrix with
+\[
+2B=\begin{pmatrix}1&0&2&1\\1&1&0&4\\0&-1&0&-1\\0&-1&2&1\end{pmatrix},
+\]
+taking coefficient columns of $z$ in the basis $1,u,v,uv$ to native coordinates. Then
+\[
+A[Bz]=6p+50q,\qquad X[Bz]=2p+22q
+\]
+as quadratic forms; it suffices to check the four basis vectors and their six pairwise sums. At the two real places of $\Q(D)$ the numbers $p\pm q\sqrt{105}$ are sums of squared complex absolute values, and $sA+tX$ is positive definite exactly when the coefficients $\bigl(6s+2t\pm(50s+22t)/\sqrt{105}\bigr)/2$ of these two squares are positive, which gives the stated region.
+
+\emph{Membership.} Put $O=\Z[u,v]$ and $M=O+\Z\,(1-u)(1-v)/2$. Both defining polynomials have the distinct roots $0,1$ modulo $2$, so by Hensel's lemma $O\otimes\Z_2\cong\Z_2^4$ through the four evaluations, labelled by the residues of $(u,v)$ in the order $11,01,00,10$. For $z\in O[1/2]\setminus\{0\}$ set
+\[
+(\alpha,\beta,\gamma,\delta)=\bigl(v_2(z_{11}),\,v_2(z_{01}),\,v_2(z_{00})+1,\,v_2(z_{10})\bigr).
+\]
+Then $z\in M$ if and only if all four are nonnegative: if they are, $2z$ is integral at $2$ with residue supported at the place $00$, which is the residue of $(1-u)(1-v)$, and dyadic rationals integral at $2$ are integers; the converse follows by evaluating the two summands of $M$. For $z\in M$ the residues $(z_{11},z_{01},2z_{00},z_{10})\bmod2$ equal $1$ exactly where the corresponding valuation is $0$, and the residue map $M/2M\to\F_2^4$ is an isomorphism; so a subspace of patterns of dimension two cuts out a sublattice of index four in $M$. A finite computation with
+\[
+2B^{-1}=\begin{pmatrix}3&1&4&-3\\1&-1&-4&-1\\1&-1&-2&1\\-1&1&0&1\end{pmatrix},\qquad
+2B^{-1}R=\begin{pmatrix}3&-1&0&-4\\-1&3&2&0\\-1&3&0&0\\-1&-1&0&0\end{pmatrix}
+\]
+(columns of constant parity, so the half-columns lie in $M$; since they have denominator $2$, their residues need only the values of $2z$ modulo $4$, so it suffices to evaluate at the four root pairs $u\in\{2,3\}$, $v\in\{0,1\}$ modulo $4$) shows that $B^{-1}L_1$ is the sublattice of $M$ with residue patterns $(h,h,k,k)$ and $B^{-1}L_2$ the sublattice with patterns $(h,k,k,h)$, $h,k\in\F_2$. With rows in place order $11,01,00,10$ and columns in the displayed bases, the residue matrices are
+\[
+\begin{pmatrix}0&0&1&1\\0&0&1&1\\1&1&0&1\\1&1&0&1\end{pmatrix},
+\qquad
+\begin{pmatrix}0&0&1&0\\1&1&0&0\\1&1&0&0\\0&0&1&0\end{pmatrix}.
+\]
+Equivalently $M$ is the inverse of the prime $(2,u,v)$ of $O$. Locally it allows one factor $2^{-1}$ at $00$ and equals $O$ at the other places. Each residue condition has index four in $M$. With $|\det B|=1/2$, the covolume $1/2$ of $M$ and $|\det R|=1$, the indices agree, which proves both membership statements.
+
+\emph{Matching.} Fix the common vectors. On an exclusive part put $m=\alpha+\gamma$, $n=\beta+\delta$ (both positive) and record $(i,j)=(\alpha,\beta)$, which determines all four valuations at fixed totals. The source points of the two exclusive patterns are the corners $(0,0)$ and $(m,n)$; the target points are $(0,n)$ and $(m,0)$. Put $\varepsilon=u/\bar u=u^2/2$ and $\eta=v/2$. Then $\varepsilon\bar\varepsilon=\eta\bar\eta=1$, both are units of $O[1/2]$, and from $u\bar u=2$, $v\bar v=4$ their valuations at the places $11,01,00,10$ are $(-1,1,1,-1)$ and $(-1,-1,1,1)$. (The package uses $\alpha_0/\bar\alpha_0$ with $\alpha_0=2+4u+3v-2uv$; this equals $\eta$.) Multiplication by $\varepsilon$ and by $\eta$ preserves $z\bar z$ and translates $(i,j)$ by $(-1,1)$ and $(-1,-1)$, keeping both totals; these generate all translations with even coordinate sum. If $m,n$ have different parity, each pair of corners has one corner of each parity; if both are even, all four corners have even sum; in either case corners of equal parity are matched by a translation. If both are odd, first apply conjugation, which sends $(i,j)$ to $(m-i-1,n-j)$ and changes the parity of the sum; translations then match the corners. A corner stratum fixes all four valuations and allows every element of $O[1/2]$ with these valuations. Conjugation alone may take a corner outside $M$. The subsequent translation takes it to the specified target corner in $M$. Each operation is invertible on $O[1/2]$, and reversing the composition recovers the entire source stratum. Using one fixed composition on each matched pair of strata gives a bijection between the exclusive parts preserving $z\bar z$, hence preserving $A$ and $X$; positivity of the metric permits reindexing the theta series.
+\end{proof}
+
+\begin{remark}
+The package checks the ten quadratic identities, the residue and shift computations, maps the complete ball $A[x]\le150$ ($703$ vectors on each side) in both directions, and tests four deeper valuation strata (\pkg{families/identity105.py}). These are controls; the proof above covers every coefficient. A marked $105$ configuration is the configuration of $(L_1,L_2)$ with a metric in the span of $A$ and $X$ on every ray of a cone, positive definite on its relative interior.
+\end{remark}
+
+\begin{remark}[Parameters and marked equivalence]\label{rem:pencilsym}
+The ratio $r=t/s$ depends on the presentation. The following two integral maps preserve each of $\Z^4$ and $R\Z^4$:
+\[
+ U=\begin{pmatrix}0&1&1&0\\-1&0&0&1\\0&0&0&-1\\0&0&1&0\end{pmatrix},
+ \qquad V=\begin{pmatrix}-5&2&0&4\\-5&3&10&0\\-1&0&-3&2\\-4&1&-5&5\end{pmatrix}.
+\]
+Both square to $-I$, and $R^{-1}UR,R^{-1}VR$ are integral unimodular. Pullback acts on the coefficient column $(s,t)^{\mathsf T}$ by
+\[
+ H=\tfrac12\begin{pmatrix}3&1\\-5&-3\end{pmatrix},\qquad
+ K=\tfrac12\begin{pmatrix}223&85\\-585&-223\end{pmatrix}.
+\]
+These identities can be checked on $A,X$ separately. The product $HK$ has eigenvalues $41\pm4\sqrt{105}$. The projective actions thus generate an infinite dihedral subgroup. Each positive ray has a representative with $-1\le r\le7$. The reflections $H$ and $HKH$ fix $-1$ and $7$ respectively. On the positive interval $(l,h)=((5-\sqrt{105})/2,(5+\sqrt{105})/2)$, the coordinate $\log((r-l)/(h-r))$ takes the two endpoint-interchanging transformations to reflections of a line. Translates of the interval between their fixed points cover that line. This describes a subgroup. For instance $V$ pulls $A+X/2$ back to $(531A-1393X)/4$.
+\end{remark}
+
+The parent for the pencil has column basis
+\[
+ N=\begin{pmatrix}1&0&0&0\\0&1/2&0&0\\1&1/2&2&0\\0&1/2&0&1\end{pmatrix}.
+\]
+Its Gram is $N^{\mathsf T}(sA+tX)N$. In this basis $a=(0,0,1,0)$ and $b=(0,1,0,0)$ give the two members up to order by Proposition~\ref{prop:characteristics}. A common marked point of the families occurs at $s=1,t=6$ and $w=(2,8,14,56)$. The single map
+\[
+ D=\begin{pmatrix}-3&-5&1&12\\1&5&-1&-4\\1&3&3&2\\1&1&1&2\end{pmatrix}
+\]
+sends $\Z^4$ to $L^+$ and $R\Z^4$ to $L^-$, with $D^{\mathsf T}\operatorname{diag}(w)D/12=A+6X$. The columns in each target basis are integral unimodular. The members have determinant $112^2$ and are nonisometric by the distinct-weight theorem of Cerviño and Hein \cite{CervinoHein2011}.
+
+\section{Reduction to $293$ marked cones}\label{sec:cells}
+
+\subsection{Voronoi reduction}\label{sec:voronoi}
+Identify quadratic forms on $\Z^4$ with symmetric matrices. For a positive definite form $P$ let $\mu=\min_{0\ne l\in\Z^4}P[l]$ and $\operatorname{Min}P=\{l\in\Z^4:P[l]=\mu\}$; $P$ is \emph{perfect} if the rank-one forms $x\mapsto(l\cdot x)^2$, $l\in\operatorname{Min}P$, span the space of quadratic forms. Its \emph{Voronoi domain} is the closed cone $\mathcal V(P)$ generated by these rank-one forms. Voronoi proved that the domains of the perfect forms and their images under $G\mapsto U^{\mathsf T}GU$, $U\in\GL_4(\Z)$, form a face-to-face polyhedral subdivision of the rational closure of the positive definite cone, with finitely many orbits \cite{Voronoi1908}; see also \cite[Ch.~7]{Martinet2003} and \cite{Schurmann2009}. In rank four there are exactly two classes of perfect forms, $A_4$ and $D_4$ \cite{KorkineZolotarev1877}. Consequently every positive definite form lies in the relative interior of a unique face of the subdivision. That face can belong to several translates of the two maximal domains. A point of the relative interior of a face is $\sum_l w_l\,l^{\mathsf T}l$ with all $w_l>0$ over all generators $l$ of the face, and it is positive definite exactly when these $l$ span $\R^4$. We call such faces \emph{positive}. \status{standard}
+
+\subsection{The cells and their marks}
+The minimal vectors of the $A_4$ and $D_4$ root forms give $10$ and $12$ lines. The unmarked counts by dimension $4$ through $10$ are $1,3,4,4,2,2,2$, agreeing with the rank-four row of \cite[Table~1]{DHS2015}. An exact facet enumeration gives $\NFacesAFour$ and $\NFacesDFour$ labelled positive faces (full cones included), falling into $\NClasses$ classes under $\GL_4(\Z)$: $16$ proper faces of dimensions $4$ to $9$ and the two full domains (Table~\ref{tab:cells}). For each class representative $R$ the package lists the covector lines, verifies an integral unimodular transport from every labelled positive face to its representative, and computes the full stabilizer $\Aut(R)\subset\GL_4(\Z)$ by enumerating the automorphisms of the positive definite form $\sum_l l^{\mathsf T}l$ and keeping those that preserve the set of lines. \status{computed, re-checked}
+
+A comparison is a pair $(R,\{p,q\})$ of a representative and an unordered pair of distinct nonzero classes in $\F_2^4$, taken up to $\Aut(R)$ acting by $p\mapsto U^{-1}p\bmod2$. There are $284$ comparisons on proper faces, $5$ in the interior of $\mathcal V(A_4)$ and $4$ in the interior of $\mathcal V(D_4)$.
+
+\begin{lemma}\label{lem:reduction}
+Theorem~\ref{thm:main} holds if, for each of the $293$ comparisons $(R,\{p,q\})$ and every metric $G=\sum_l w_l\,l^{\mathsf T}l$ with all $w_l>0$, equality of theta series of $\Z^4+\Z p/2$ and $\Z^4+\Z q/2$ under $G$ implies one of the alternatives (i)--(iii).
+\end{lemma}
+
+\begin{proof}
+In a basis of $I$ the pair is $(Q,\{p,q\})$ with $Q$ positive definite (Lemma~\ref{lem:configuration}). By Section~\ref{sec:voronoi} there is $U\in\GL_4(\Z)$ with $U^{\mathsf T}QU$ in the relative interior of a positive face, which is a labelled face of $\mathcal V(A_4)$ or $\mathcal V(D_4)$ up to a further unimodular change; the verified transport moves it to its representative $R$, and the marks change to $U^{-1}p,U^{-1}q$ modulo $2$. An element of $\Aut(R)$ preserves the relative interior and moves the marks inside their orbit. All three alternatives are invariant under these changes of basis and under exchange of the members.
+\end{proof}
+
+\begin{table}[ht]
+\small
+\begin{tabular}{rrrrrrrrrrrr}
+\toprule
+cell & lines & dim & $|\Aut|$ & $A_4$ & $D_4$ & orbits & 1st shell & excl. & iso & fam. & 105\\
+\midrule
+\input{tables/cells.tex}
+\end{tabular}
+\caption{The $18$ cells (native numbering of the package). Columns: number of generating lines, cone dimension, stabilizer order, labelled positive faces of $\mathcal V(A_4)$ and $\mathcal V(D_4)$ in the class, mark orbits, orbits excluded at the first shell, all excluded orbits, orbits with only member-isometry exits, orbits with a family exit, and those among them with a $105$ exit. Generated from the package data.}\label{tab:cells}
+\end{table}
+
+\section{The first shell}\label{sec:firstshell}
+Fix a proper cell with lines $l_1,\dots,l_k$ and weights $w_i>0$. For $z\equiv p\pmod 2$ each term satisfies $(l_i\cdot z)^2\ge\pi_i(p)$, where $\pi_i(p)=l_i\cdot p\bmod2\in\{0,1\}$.
+
+\begin{lemma}\label{lem:firstshell}
+If some $z\equiv p\pmod2$ attains $|l_i\cdot z|=\pi_i(p)$ for all $i$ simultaneously, then the minimum norm of the class $p+2\Z^4$ is $\sum_iw_i\pi_i(p)$ for every positive $w$, its minimizers are exactly the vectors attaining all bounds, and their number $m(p)$ does not depend on $w$.
+\end{lemma}
+
+\begin{proof}
+$\sum_iw_i(l_i\cdot z)^2\ge\sum_iw_i\pi_i(p)$ termwise, with equality if and only if every term is equal, since $w_i>0$.
+\end{proof}
+
+On each proper cell the package verifies that all $15$ classes attain their bounds simultaneously, and counts $m(p)$ by enumerating the admissible values ($0$, or $\pm1$) on four independent lines. Equality of theta series is then impossible throughout the open cell in two cases. If $\pi(p)\ne\pi(q)$ are comparable coordinatewise, say $\pi(p)\le\pi(q)$, the class of $p$ has strictly smaller minimum for every $w$. If $m(p)\ne m(q)$, then at every $w$ either the two minima differ or they agree and their multiplicities differ. This excludes $\NFirstShell$ comparisons. On each of the other $\NTreeRoots$ the tree of Section~\ref{sec:fronts} starts at the whole open cell. \status{proved here; computed counts}
+
+\section{Signed minima on cones}\label{sec:fronts}
+
+\subsection{Profiles and the front}
+Fix a comparison $\{p,q\}$ and write $E_+=p+2\Z^4$, $E_-=q+2\Z^4$ for the two exclusive classes in doubled coordinates (Lemma~\ref{lem:configuration}(c)). Let $K=\operatorname{cone}(G_1,\dots,G_k)$ be a cone of rational positive semidefinite forms with positive definite sum. Multiply each ray generator by a positive integer clearing its denominators. For $x\in\Z^4$ the \emph{profile} is $n(x)=(G_1[x],\dots,G_k[x])\in\Z_{\ge0}^k$, and the \emph{signed count} is
+\[
+c(n)=\#\{x\in E_+:n(x)=n\}-\#\{x\in E_-:n(x)=n\}.
+\]
+Each $c(n)$ is finite because $\sum G_i$ is definite. Let $N=\{n:c(n)\ne0\}$ and let $\operatorname{Min}N$ be its set of componentwise minimal elements, the \emph{front}.
+
+\begin{lemma}[Front]\label{lem:front}
+$\operatorname{Min}N$ is finite. If $N=\varnothing$, the profile counts agree and the theta series are equal throughout $\relint K$. A whole-cone equality still requires a member isometry or family identification to establish the conclusion of Theorem~\ref{thm:main}. Suppose $N\ne\varnothing$. For $w\in\R_{>0}^k$ and $G=\sum w_iG_i$, the values $w\cdot n$, $n\in N$, form a discrete set bounded below whose minimum $\mu$ is attained only on $\operatorname{Min}N$. If the two classes have the same norm distribution under $G$, then $\sum_{n\in\operatorname{Min}N,\,w\cdot n=\mu}c(n)=0$; in particular there are $n_+,n_-\in\operatorname{Min}N$ with $c(n_+)>0>c(n_-)$ and $w\cdot n_+=w\cdot n_-\le w\cdot r$ for all $r\in\operatorname{Min}N$.
+\end{lemma}
+
+\begin{proof}
+Finiteness is Dickson's lemma. The empty case follows term by term. For the remainder take $N\ne\varnothing$. If $n'\le n$ coordinatewise and $n'\ne n$, then $w\cdot n'<w\cdot n$ since $w>0$; so a minimizer of $w\cdot n$ over $N$ is in $\operatorname{Min}N$, and minimizers exist because $\{x:G[x]\le\lambda\}$ is finite for every $\lambda$. The difference of the two theta series is $\sum_nc(n)e^{-\pi t\,w\cdot n/4}$, absolutely convergent for $t>0$; if it vanishes identically, then by uniqueness of Dirichlet series the total coefficient at each exponent vanishes, in particular at $\mu$. The value $w\cdot n$ does not depend on the representation of $G$ as a positive combination of the rays.
+\end{proof}
+
+No rationality of $w$ and no genericity of the minimum is used, and ties of several profiles are allowed.
+
+\subsection{Children}
+Let $T$ be the set of opposite-sign pairs $(n_+,n_-)$ in $\operatorname{Min}N$. For $(n_+,n_-)\in T$ put
+\[
+H=\{G\in K:(n_+-n_-)\cdot w=0\},\qquad R_{n_+n_-}=\{G\in K: w\cdot n_+=w\cdot n_-\le w\cdot r\ \ \forall r\in\operatorname{Min}N\}.
+\]
+\begin{lemma}[Coverage]\label{lem:coverage}
+Assume $N\ne\varnothing$. Every point of $\relint K$ at which the two classes have equal norm distributions lies
+\begin{enumerate}[label=(\alph*)]
+\item in $\relint(K\cap H)$ for some $(n_+,n_-)\in T$ for which $R_{n_+n_-}$ meets $\relint K$; and
+\item in the relative interior of some face $\Phi$ of some $R_{n_+n_-}$ with $\relint\Phi\subset\relint K$.
+\end{enumerate}
+Each such section or face has dimension less than $\dim K$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:front} the point lies in some $R_{n_+n_-}$, hence in $H$; $\relint(K\cap H)=\relint K\cap H$ when $H$ meets $\relint K$. A point of the polyhedral cone $R_{n_+n_-}$ lies in the relative interior of exactly one face $\Phi$; if a linear form $h\ge0$ on $K$ vanishes at a point of $\relint\Phi$, it vanishes on $\Phi$, so $\relint\Phi$ is either contained in $\relint K$ or in its relative boundary. Since $n_+\ne n_-$ and both lie in $\operatorname{Min}N$, $H$ is a proper hyperplane section.
+\end{proof}
+
+The proper trees use (a), testing joint minimality by exact linear programming, or (b), enumerating the indicated faces. A third rule used in interior charts keeps the entire section $K\cap H$ for every opposite pair, including pairs that cannot be jointly least. It covers (a). Distinct minimal profiles are incomparable, so their difference takes both signs on rays of $K$. The section meets $\relint K$, has codimension one in $K$, and has positive definite relative interior. Its closed boundary may contain singular forms. The reader rebuilds the children for the rule stored with each tree. Dimension decreases in every recursion.
+
+\subsection{Certifying the front}
+The front is computed from a finite certificate. At every signed-front node the reader verifies a nonzero anchor count, so $N\ne\varnothing$. Let $\mathcal A\subset N$ be a finite nonempty set of \emph{anchors} with their signed counts. A profile $n\in\operatorname{Min}N\setminus\mathcal A$ is not $\ge a$ for any $a\in\mathcal A$, so for each anchor some coordinate satisfies $n_j<a_j$.
+
+\begin{lemma}[Fibre cancellation]\label{lem:fibre}
+Let $G_j$ be singular, with integral kernel lattice $\Lambda_j$ of rank $4-r_j$. The vectors of $E_\pm$ with $G_j[x]=\ell$ form finitely many translates $x_0+\Lambda'$ of a sublattice $\Lambda'\subseteq\Lambda_j$, and on each translate every $G_i[x]$ is a polynomial of degree at most two in the coordinates of $\Lambda'$. If, for each level $\ell<f_j$, the positive and negative translates can be matched by affine bijections between translates that preserve every $G_i$ as a polynomial (constant, linear and quadratic parts checked exactly), then $c(n)=0$ whenever $n_j<f_j$.
+\end{lemma}
+
+\begin{proof}
+An affine bijection of translates preserving every $G_i$ preserves the profile of every lattice point, so the matched translates contribute opposite equal amounts to every $c(n)$, in all degrees at once. Splitting a translate into the two cosets of an index-two sublattice and matching each separately is the same argument.
+\end{proof}
+
+The numbers $f_j$ are \emph{floors} on singular coordinates. A maximal escape box gives simultaneous upper bounds $n_j\le h_j$ on a subset $J$ of these coordinates. If $\sum_{j\in J}G_j$ is definite, enumerate its ellipsoid through $\sum_{j\in J} h_j$ and retain the vectors satisfying the individual bounds and floors. Otherwise a finite quotient enumeration and Lemma~\ref{lem:fibre} cancel the corresponding whole fibres. For each definite generator $G_i$ the reader also enumerates $G_i[x]\le\max_{a\in\mathcal A}a_i$. The ellipsoid of the sum of all generators through $\max_{a\in\mathcal A}\sum_i a_i$ includes every anchor.
+
+\begin{proposition}\label{prop:front-certificate}
+If the anchors, floors and boxes pass these checks, the finite set of enumerated vectors determines $c(n)$ exactly on a set containing $\operatorname{Min}N$, and the recomputed minimal profiles equal $\operatorname{Min}N$.
+\end{proposition}
+
+\begin{proof}
+The reader derives the escape boxes from the verified anchors and floors. For each required box it verifies containment in a supplied box, which may be larger. A minimal profile is either an anchor or escapes every anchor. The definite-coordinate ellipsoids, the covered boxes and the verified zero fibres therefore account for every such profile.
+
+Membership in each enumerated set is a condition on the joint profile alone. Their union, with vectors counted once even when the sets overlap, consequently includes every vector of each profile it contains. The signed count recorded there equals $c(n)$, and whole fibres removed by Lemma~\ref{lem:fibre} contribute zero at every profile. Thus the finite nonzero table has support contained in $N$ and contains $\operatorname{Min}N$. Every point of $N$ dominates a minimal one in the coordinatewise order on $\mathbb N^k$, so the minimal elements of that table are exactly $\operatorname{Min}N$.
+\end{proof}
+
+\subsection{Leaves}
+A node is decided by one of the following.
+\begin{itemize}
+\item \emph{Separated}: the front is nonempty and all its elements have the same sign. By Lemma~\ref{lem:front} no point of $\relint K$ has equal theta series.
+\item \emph{Member isometry}: an integral matrix of determinant $\pm1$ in member bases, preserving every ray $G_i$. Then the members are isometric for every metric of the cone.
+\item \emph{Family}: one rational map $\phi$ whose images of both members (in some order), of the intersection, of the sum and of the third lattice are the model lattices (checked by Hermite normal forms), such that every ray is carried to a diagonal form with nonnegative entries (Conway--Sloane) or into the span of $A$ and $X$ ($105$), with positive definite sum. By Theorems~\ref{thm:cs} and~\ref{thm:105} the theta series agree throughout the cone.
+\item \emph{Reciprocal}: one node, decided in Section~\ref{sec:reciprocal}.
+\end{itemize}
+Theorem~\ref{thm:main} for a comparison follows when every leaf reached from the root is decided. \status{proved here; the trees are computed and re-checked}
+
+\section{The interiors of the two perfect domains}\label{sec:strict}
+
+\subsection{The $A_4$ domain}
+Write a form in the interior of $\mathcal V(A_4)$ as $G(w)[z]=\sum_{e=\{i,j\}}w_e(z_i-z_j)^2$ on integer heights $z\in\Z^5/\Z\mathbf 1$ of the complete graph $K_5$, with all ten edge weights positive. A nonzero class modulo $2$ is the parity vector $1_S$ of a vertex subset $\emptyset\ne S\ne\{1,\dots,5\}$, taken up to complementation, which gives the $15$ classes; the stabilizer of order $240$ is $\{\pm1\}\times\mathfrak S_5$, and the $105$ unordered pairs of classes fall into five orbits. This graph description uses the Selling parameters of an obtuse superbase. For the relation between short vectors and graph cuts see \cite{McKilliamGrant2012}. The minimum of the class of $S$ is the cut weight $w(\delta S)$, attained exactly by $\pm1_S$: every vector of the class dominates the cut profile edge by edge.
+
+\begin{lemma}[Height box]\label{lem:a4box}
+In the open $A_4$ domain with every edge weight positive, at a tie $w(\delta S_1)=w(\delta S_2)$ the vectors $1_{S_1},1_{S_2}$ span a saturated plane on which exchanging the two coefficients preserves the restricted form and exchanges the classes; the plane cancels. A vector of either class that is a minimum among the vectors off the plane has all gaps between consecutive sorted heights at most $3$, hence $|z_i|\le12$ after fixing one height at zero.
+\end{lemma}
+
+\begin{proof}
+For saturation, assign each vertex the corner $(1_{S_1},1_{S_2})$ of the unit square. At least three corners occur, since the two parity classes are nonzero and distinct up to complementation. The differences from one of any three such corners to the other two form a unimodular $2\times2$ matrix. Thus integral heights modulo constants in the plane have integral coefficients on the two cuts. The two marked classes in the plane correspond to coefficient parities $(1,0)$ and $(0,1)$. The equal diagonal entries of the restricted Gram matrix make coefficient exchange an isometry.
+
+If a gap of at least $4$ separates a lower and an upper block of vertices, lowering the upper block by $2$ or by $4$ keeps the class and strictly decreases every crossing edge term without changing the others; all weights are positive, so both vectors are strictly shorter. They are distinct points of one line through $z$, and at most one of them lies on the plane, since $z$ does not.
+\end{proof}
+
+The package enumerates the box, finds the feasible opposing comparisons and their physical faces in positive weights, checks the stabilizer action, and runs the trees of Section~\ref{sec:fronts} on every face meeting the open domain: $\NStrictAFourNodes$ nodes in all, with member-isometry, Conway--Sloane and $105$ exits only.
+
+\subsection{The $D_4$ domain}
+Use the lattice $D_4^*=\Z^4\cup(\Z+\tfrac12)^4$ with the $24$ roots $\pm e_i\pm e_j$ as covectors; the metric is a positive combination of the twelve rank-one forms. In the chamber of sorted absolute coordinates the integral generators are $c_1=e_1$, $c_2=e_1+e_2$, $c_3=e_1+e_2+e_3$, $c_4=\tfrac12(1,1,1,1)$, up to signs and order.
+
+\begin{lemma}[Chamber box]\label{lem:d4box}
+Fix a metric given by positive weights on all twelve $D_4$ root lines and a class modulo $2D_4^*$. Remove a union of $m$ rational linear subspaces on which the two signed counts cancel in every degree for this metric. Every minimiser of its class off this union has all chamber coefficients at most $2m+1$. The bound holds for each minimiser, including ties.
+\end{lemma}
+
+\begin{proof}
+If $x=\sum a_kc_k$ has $a_k\ge 2m+2$, then the vectors $x-2jc_k$, $1\le j\le m+1$, lie in the chamber and in the parity class of $x$. The signs of the root inner products are constant on the chamber, and these vectors have strictly smaller norm than $x$ for every positive metric. They are $m+1$ distinct points of a line through $x$, which meets each removed flat at most once because $x$ is not on it; so one of them lies outside the flats, contradicting minimality.
+\end{proof}
+
+The four mark orbits have sizes $36,3,18,48$. For sizes $36$ and $3$ the reader ties a first pair of minimisers, verifies that their plane is saturated in integral coordinates, and exchanges their coefficients on that plane. The resulting physical faces give $5$ and $12$ starts up to the marked stabilizer.
+
+\begin{lemma}[Entrances for the other two $D_4$ marks]\label{lem:d4entrance}
+In the open domain, every equality for the size-$18$ mark lies in the relative interior of a face in one of $109$ marked face classes. For the size-$48$ mark there are $28$ such classes. Each such face starts a signed-front tree.
+\end{lemma}
+
+\begin{proof}
+For size $18$ the two exclusive classes consist of integral points with parity patterns $0001,1110$ and $0010,1101$. The vectors $\pm e_4$ and $\pm e_3$, respectively, attain the least possible square on every root $e_i\pm e_j$ allowed by the parity. All root weights are positive, so equality of spectra forces $G[e_4]=G[e_3]$. The plane $P_0=\langle e_3,e_4\rangle$ cancels by coordinate exchange. Take each possible pair tied for least off $P_0$. On its tie section there is another cancelling subspace $W$ with row basis $B$ and coefficient map $J$, as in Table~\ref{tab:flats}. The reader verifies that the full-rank minors of $B$ have gcd one, that $|\det J|=1$, that $J^{\mathsf T}(BGB^{\mathsf T})J=BGB^{\mathsf T}$ on every generating ray, and that $B^{\mathsf T}x\mapsto B^{\mathsf T}Jx$ exchanges signs modulo two. A ternary $W$ contains $P_0$. A binary $W$ is complementary to it, and their intersection contributes no exclusive vector. Thus the full union cancels in both cases. Lemma~\ref{lem:d4box} with $m\le2$ bounds the next two minima.
+
+For size $48$ use $z=4x$ for a member vector $x$, with $z/2\in D_4^*$. Put $p=(0,0,0,2)$ and $q=(1,1,1,1)$. The positive residues modulo four are $0002,2220$ and the negative ones $1111,3333$. On every root $e_i\pm e_j$, $p$ and $q$ attain the least absolute residue of their respective classes. Thus their norms must agree at an equality. On this first tie, their plane consists of $ip+jq$ with $i,j\in\Z$ in the scaled lattice, since $z_1=z_2=z_3=j$ and $z_4-j$ is even. Exchanging $i$ and $j$ preserves the norm and reverses the sign. Apply Lemma~\ref{lem:d4box} to $z/2$ with $m=1$. Its chamber coefficients are at most three, hence $|z_i|\le21$. This bounds all minimisers outside this one plane.
+
+At an equality, choose a minimiser of each sign outside the cancelling union. Lemma~\ref{lem:d4box} puts both in the enumerated box. If a profile was discarded because a retained profile of its sign is weakly smaller on every generating ray, that retained profile also attains the minimum at the given metric. Thus a retained opposite pair is tied and satisfies the weak inequalities against every competitor. The metric belongs to the relative interior of a unique face of this pair's region. Additional minimisers, including ties forced on the entire face, satisfy the same inequalities. Enumerating all faces whose relative interiors meet the open domain therefore includes the metric even when several pairs attain the minimum simultaneously. The size-$18$ computation verifies feasibility witnesses and Farkas certificates in twelve root weights, then projects to physical Gram coordinates. It obtains $40$ sectors up to marked symmetry. The size-$48$ computation forms the physical Gram sections directly. Comparison of these marked face sets with the supplied tree heads gives the two counts. Points on the boundary of the perfect domain are assigned to their proper positive face by Lemma~\ref{lem:reduction}. Only coverage is needed at this entrance. The trees recompute signed multiplicities on each head.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Mark and step & Flat or example of a row basis & Coefficient map & Cases\\
+\midrule
+$18$, first & $e_3,e_4$ & $(i,j)\mapsto(j,i)$ & 1\\
+$18$, next & $(0,-2,-1,0),(0,-1,0,0),(0,-2,0,1)$ & $J_4$ & 2\\
+ & $(-1,1,-1,0),(-1,1,0,0),(-1,1,0,1)$ & $J_2$ & 2\\
+ & $(0,-2,-1,0),(0,-1,0,0),(0,-2,0,1)$ & $-\mathrm{rev}$ & 4\\
+ & $(-1,-1,1,0),(-1,1,0,-1)$ & $-\mathrm{rev}$ & 40\\
+ & $(-1,1,1,0),(-2,0,1,0)$ & $(i,j)\mapsto(-2i-3j,i+2j)$ & 8\\
+$48$, first & $p,q$ in $z$ coordinates & $(i,j)\mapsto(j,i)$ & 1\\
+\bottomrule
+\end{tabular}
+\caption{Maps used before the strict $D_4$ trees. Here $\mathrm{rev}$ reverses the coefficient tuple and $J_d(i,j,k)=(k,-di-j-dk,i)$. Each next-step basis illustrates its map type. The full list of $56$ bases, keyed by tie section, is in \texttt{paper/tables/d4\_flats.csv}.}\label{tab:flats}
+\end{table}
+
+Together the four cases account for $\NStrictDFourNodes$ tree nodes. The only equality exits are member isometries and the two marked families.
+
+\section{The exceptional reciprocal pencil}\label{sec:reciprocal}
+One two-ray cone in cell $13$, marks $1$ and $5$, is decided on the dual lattices. The reciprocal calculation gives a separating coefficient below a fixed gap for the entire open pencil, avoiding further subdivision by the primal norms.
+
+\begin{lemma}\label{lem:duality}
+For a marked pair $(C,F)$, $\theta_C=\theta_F$ if and only if $\theta_{C^*}=\theta_{F^*}$, and $(C^*,F^*)$ is a marked pair with intersection $S^*$ and sum $I^*$.
+\end{lemma}
+
+\begin{proof}
+By Poisson summation $\theta_L(t)=\operatorname{covol}(L)^{-1}t^{-2}\theta_{L^*}(1/t)$ in dimension four, and $C,F$ have equal covolume. Dualizing reverses inclusions, so $C^*\cap F^*=(C+F)^*$ and $C^*+F^*=I^*$, with indices two.
+\end{proof}
+
+The cone has a rank-one ray $A=e_1e_1^{\mathsf T}$ and the definite ray $B$ with entries $(B_{11},B_{12},\dots,B_{44})=(11,11,10,6,17,14,8,20,8,8)$ (upper triangle). Write $B=\begin{pmatrix}b_0&k^{\mathsf T}\\k&d\end{pmatrix}$ with $d$ the lower $3\times3$ block. Then $\det d=576$, $b_0-k^{\mathsf T}d^{-1}k=11/3$ and $12\,d^{-1}k=(6,1,2)$. For $G=B+sA$ ($s>0$) block inversion gives, for a dual vector $(y_0,z)\in\Z\times\Z^3$,
+\[
+576\,G^{-1}[(y_0,z)]=h[z]+4u\,(12y_0-6z_1-z_2-2z_3)^2,\qquad h=\operatorname{adj}d,\quad u=\frac{1}{11/3+s}\in\bigl(0,\tfrac{3}{11}\bigr).
+\]
+With the marks of this comparison, a dual vector is exclusive exactly when $z_2$ is odd, and its sign is $(-1)^{y_0}$. Then $c\cdot z=6z_1+z_2+2z_3$ is odd, so $r=12y_0-c\cdot z$ is odd. An exact enumeration of $h[z]<75$ with $z_2$ odd finds only the value $h[z]=72$. Folding over $y_0$, the vectors with $h[z]=72$ and $|r|=1$ have net signed count $+2$. Terms with $h[z]=72$ and $|r|\ge3$ are strictly longer. Terms with $h[z]\ge75$ are also longer, since $72+4u<72+12/11<75$. Hence the lowest nonzero coefficient of the dual difference is $+2$, at $72+4u$, for every $s>0$, and the whole open cone separates, irrational parameters included. \status{short computation; re-checked by the package}
+
+\section{Proof of Theorem~\ref{thm:main}}
+By Lemma~\ref{lem:reduction} it suffices to treat the $293$ comparisons for all positive weights. The $\NFirstShell$ first-shell exclusions are Lemma~\ref{lem:firstshell}. For the other $\NTreeRoots$ proper comparisons, the certified trees of Section~\ref{sec:fronts} cover the whole open cell by Lemmas~\ref{lem:front} and~\ref{lem:coverage} and Proposition~\ref{prop:front-certificate}; every leaf is separated, a member isometry, a family leaf or the reciprocal node of Section~\ref{sec:reciprocal}. The nine interior comparisons are covered in Section~\ref{sec:strict}. At a family leaf Theorems~\ref{thm:cs} and~\ref{thm:105} give equality and the verified map gives the marked identification. The converse part of the theorem is Theorems~\ref{thm:cs} and~\ref{thm:105}. \qed
+
+\begin{remark}[What the counts mean]
+Among the $284$ proper comparisons, $\NExcluded$ exclude equality throughout, $\NIsoOnly$ admit only member-isometry exits and $\NFamily$ have a family exit; all $\NFamily$ have a Conway--Sloane exit and $\NFamilyOneOFive$ of them also a $105$ exit. A leaf label is a certificate for one terminal cone; it is not a census of the families passing through a comparison. The parameter samples below describe the indicated presentations. Equivalent ratios recur by Remark~\ref{rem:pencilsym}. A family can also pass through cones whose leaves are member isometries: for example, the two members of the $105$ pencil are isometric at $(s,t)=(1,\pm1)$ and are not isometric at $(1,0)$, $(1,2)$, $(2,1)$, $(2,3)$ and $(3,1)$ (PARI \texttt{qfisom}, outside the package).
+\end{remark}
+
+\begin{remark}[Published pairs]\label{rem:published}
+For abstract lattices $L_1,L_2$ an index-two placement exists exactly when there are sublattices $K_i\subset L_i$ of index two and an isometry $f:K_2\to K_1$ for which the two extension classes in $K_1/2K_1$ are distinct. Indeed, extend $f$ linearly and apply Lemma~\ref{lem:configuration}(b). Equal extension classes give the identical overlattice. Distinctness is automatic for nonisometric $L_1,L_2$. For each pair of isometric kernels it suffices to compare the first mark with the orbit of the transported second mark under $\Aut(K_1)$. We tested this for the published quaternary pairs with PARI/GP (\texttt{qfisom}, \texttt{qfauto}), outside the verifier \status{computed, not re-checked by the package}. Schiemann's pair and the Earnest--Nipp pair each admit exactly one such position up to automorphisms, with distinct marks; Theorem~\ref{thm:main} then says that it is a marked Conway--Sloane or $105$ configuration, in agreement with \cite[remark (iii)]{ConwaySloane1992}. Shiota's pair and the pairs of \cite[remark (x)]{ConwaySloane1992} at $(a,b)=(11,1),(13,1),(14,1),(21,2),(31,3)$ admit no such position, so the theorem says nothing about them; at $(a,b)=(10,1)$ and $(12,1)$ the two lattices of remark (x) are isometric. At $(10,1)$, $36$ of $43$ isometric kernel pairs allow distinct extension classes. At $(12,1)$, all $27$ isometric kernel pairs give coincident extension classes for every identification. These counts describe pairs of kernels before quotienting by automorphisms.
+
+Every positive member of the explicit remark~(x) family with irrational $a/b$ also fails the placement test. Its Grams have the form $aI+bH_i$ with integral $H_i$. A placement would give $U$ with $U^{\mathsf T}(aI+bH_1)U=aI+bH_2$ and $2U$ integral, since twice either member lies in the common kernel. Rational independence forces $U^{\mathsf T}U=I$ and $U^{\mathsf T}H_1U=H_2$. The same $U$ would then give the excluded placement at $(11,1)$, since the intersection index depends only on $U$. An independent finite check enumerates all $1{,}152$ integral matrices $M$ satisfying $M^{\mathsf T}M=4I$, choosing four mutually orthogonal columns of squared norm $4$. None satisfies $M^{\mathsf T}H_1M=4H_2$.
+\end{remark}
+
+\begin{remark}[Scope]
+The theorem concerns pairs whose intersection has index two in each member. It makes no statement about isospectral pairs in other relative positions, and it does not assert that the alternatives (ii) and (iii) are disjoint or that their members are non-isometric for all parameters.
+\end{remark}
+
+\appendix
+\section{Reproducibility}\label{app:repro}
+As an additional data check, \texttt{paper/tools/check\_review\_tables.py} verifies all stored tree nodes have nonempty ray lists, positive semidefinite rays and a positive definite sum. It checks that all $7{,}145$ mixed-front nodes in this edition have a child and compares the $56$ rows of the flat table with the certificates.
+The accompanying verification package contains the theorem, the case table, the native data, the certificates and an exact-arithmetic reader. With pinned dependencies (Python, NumPy, SymPy, python-flint, pycddlib with GMP) the command \pkg{verify.py --workers 4 --report replay.json}, run with assertions enabled, re-derives the following.
+\begin{itemize}
+\item The face cover: all $\NFacesAFour+\NFacesDFour$ labelled positive faces, $\NClasses$ classes, integral transports, stabilizers and the $293$ mark orbits; the $\NFirstShell$ first-shell exclusions.
+\item The $\NTreeRoots$ proper trees: $\NProperNodes$ nodes, $\NSignedFronts$ signed fronts, $\NSingularSlices$ singular slices with $\NFibreGroups$ nonempty fibre groups cancelled, $\NFiniteVectors$ enumerated vectors; leaves $\NSepLeaves$ separated, $\NIsoLeaves$ member isometries, $\NCsLeaves$ Conway--Sloane, $\NPOneOFiveLeaves$ $105$, and $\NRecip$ reciprocal.
+\item The strict charts: $\NStrictAFourNodes$ ($A_4$) and $\NStrictDFourNodes$ ($D_4$) nodes; $\NTotalNodes$ tree-node occurrences in all.
+\item The characteristic correspondence on all $105$ labels in both directions, the family identities and the three walkthroughs (the parents of determinants $23{,}716$ and $121$, and a nonisometric point of the $105$ pencil).
+\end{itemize}
+The separate script \pkg{test\_certificates.py} checks that nine deliberately damaged certificates are rejected. The reader re-derives each claimed statement from the stored certificate (fronts by complete enumeration and fibre cancellation, children by exact cone intersection, member and family maps by exact matrix identities and Hermite normal forms). It is separate from the programs that searched for the certificates. Two short scripts accompany the paper itself. One generates Table~\ref{tab:cells} and every count quoted in the text from the package data. The other uses SymPy to recheck the facts stated by hand: the determinant, automorphism group and matrix $T$ of Example~\ref{ex:23716}; the identities $S_0^2=-3I$ and $B_\pm B_\pm^{\mathsf T}=12I$; for the $105$ pencil, the determinant identity, the positivity interval at sample points, the ten quadratic identities and the unit identities; and the normalization of Section~\ref{sec:reciprocal}. Clean environments on Windows (CPython 3.11) and Linux (CPython 3.12) gave identical mathematical output. Every distributed file has a SHA-256 checksum.
+
+\section{Literature checked}\label{app:literature}
+\emph{Read in full.} \cite{ConwaySloane1992} (the authors' copy dated 25 January 1994, rendered page by page; the journal typesetting was not obtained); \cite{Schiemann1990}; \cite{Schiemann1997}; \cite{CervinoHein2011} (arXiv version); \cite{NilssonRowlettRydell} (journal version and arXiv version); \cite{MardbyRowlettRydell} (arXiv version).
+\emph{Additional checks for this revision.} We matched the unmarked cell counts to \cite[Table~1]{DHS2015}, checked the earlier example against its archived certificate \cite{Archive23716}, and consulted Watson's acknowledgement \cite{Watson1980} and the half-period conventions in \cite[\S21.2(ii)]{DLMFtheta}.
+
+\emph{Read in part.} \cite{EarnestNipp1991} (text layer of a scan of the issue); \cite{Shiota1991} (\S4, Remark 4.2, journal pp.~923--924); \cite{KorkineZolotarev1877} and the front and end matter of \cite{Schurmann2009} (bibliographic pages only).
+\emph{Bibliographic data only.} \cite{Voronoi1908} (the catalogue record gives pp.~97--178; the DOI registry lists a shorter page range; the volume was not consulted), \cite{Martinet2003}, \cite{Kneser1957}, \cite{Kitaoka1977}, \cite{Kneser1967}, \cite{Milnor1964}.
+
+We looked for classifications of four-dimensional pairs of lattices with equal theta series, for such pairs among Kneser neighbours, and for families built from $\Q(\sqrt{-7},\sqrt{-15})$ or from the discriminant $105$. Among the works read (the survey \cite{NilssonRowlettRydell} and the works citing \cite{ConwaySloane1992} that we found to discuss dimension four, \cite{CervinoHein2011,MardbyRowlettRydell}) none does any of these. Not every work citing \cite{ConwaySloane1992} was read. The survey and \cite{MardbyRowlettRydell} treat the number of mutually isospectral non-isometric four-dimensional tori as open; Theorem~\ref{thm:main} concerns pairs in a special position and does not bear on that question. A failed search does not establish novelty.
+
+The published statement about seven of Schiemann's first dozen examples does not give the other examples' Gram matrices or the scope and ordering of that list. An attribution of the $73^2$ member or of the whole marked pencil would require additional evidence.
+
+\section{Questions for independent review}\label{app:questions}
+\begin{enumerate}
+\item Lemma~\ref{lem:reduction}: the passage from an arbitrary real metric to the relative interior of a positive face, including faces that are shared by several domains and the stabilizer reduction of the marks.
+\item Lemma~\ref{lem:coverage} and Proposition~\ref{prop:front-certificate}: whether a nonzero signed coefficient can escape both the finite boxes and the fibre cancellations.
+\item Lemma~\ref{lem:fibre}: the affine-bijection criterion on infinite fibres, including the index-two refinements.
+\item Lemmas~\ref{lem:a4box}, \ref{lem:d4box} and \ref{lem:d4entrance}: the chamber bounds, cancelling subspaces and physical face coverage, including simultaneous ties.
+\item Theorem~\ref{thm:105}: the dyadic membership description and the corner matching.
+\item The identification of the Conway--Sloane coordinates with \cite[Theorem 1]{ConwaySloane1992}.
+\item Section~\ref{sec:reciprocal}: the dual normalization and the bound $72+4u<75$.
+\item The computation is part of the proof for the $\NTreeRoots$ proper trees and the two interior charts. We suggest rerunning the reader and the corruption tests in the pinned environment rather than reading individual tree nodes; the verdicts to compare are listed in the package's case table.
+\end{enumerate}
+The cited inputs are Voronoi's theorem with the classification of perfect forms in rank four, and the Conway--Sloane identity, whose proof is written out in Section~\ref{sec:cs}. None of the questions above is a known gap.
+
+\paragraph{Computational assistance.} AI assistants contributed to proof development, programming, manuscript drafting and internal review. The manuscript has not undergone independent human peer review. The certificate reader and its inputs are supplied so that each computer-assisted implication can be checked independently.
+
+\begin{thebibliography}{99}
+\bibitem{DHS2015} M.~Dutour Sikirić, K.~Hulek and A.~Schürmann, Smoothness and singularities of the perfect form and the second Voronoi compactification of $\mathcal A_g$, \emph{Algebraic Geometry} \textbf{2} (2015), 642--653. doi:10.14231/AG-2015-027.
+\bibitem{McKilliamGrant2012} R.~G. McKilliam and A.~Grant, Finding short vectors in a lattice of Voronoi's first kind, \emph{2012 IEEE International Symposium on Information Theory Proceedings}. doi:10.1109/ISIT.2012.6283833.
+\bibitem{Archive23716} bigjokker, \emph{Lattice Theta Functions with Half-Integral Characteristics}, version 1.0.0, 27 September 2026. \url{https://doi.org/10.5281/zenodo.23002465}.
+\bibitem{Watson1979} G.~L. Watson, Determination of a binary quadratic form by its values at integer points, \emph{Mathematika} \textbf{26} (1979), 72--75.
+\bibitem{Watson1980} G.~L. Watson, Determination of a binary quadratic form by its values at integer points: Acknowledgement, \emph{Mathematika} \textbf{27} (1980), 188.
+\bibitem{Witt1941} E.~Witt, Eine Identität zwischen Modulformen zweiten Grades, \emph{Abh. Math. Sem. Hansischen Univ.} \textbf{14} (1941), 323--337.
+\bibitem{DLMFtheta} NIST Digital Library of Mathematical Functions, \S21.2, Multidimensional Theta Functions. \url{https://dlmf.nist.gov/21.2}.
+
+\bibitem{CervinoHein2011} J.~M. Cerviño and G.~Hein, The Conway--Sloane tetralattice pairs are non-isometric, \emph{Adv. Math.} \textbf{228} (2011), no.~1, 153--166. doi:10.1016/j.aim.2011.05.016; arXiv:0910.2127.
+\bibitem{ConwaySloane1992} J.~H. Conway and N.~J.~A. Sloane, Four-dimensional lattices with the same theta series, \emph{Internat. Math. Res. Notices} 1992, no.~4, 93--96 (issued with \emph{Duke Math. J.} \textbf{66} (1992), 93--96, as stated on the authors' copy). doi:10.1155/S1073792892000102.
+\bibitem{EarnestNipp1991} A.~G. Earnest and G.~Nipp, On the theta series of positive quaternary quadratic forms, \emph{C. R. Math. Rep. Acad. Sci. Canada} \textbf{13} (1991), no.~1, 33--38.
+\bibitem{Kitaoka1977} Y.~Kitaoka, Positive definite quadratic forms with the same representation numbers, \emph{Arch. Math.} \textbf{28} (1977), 495--497.
+\bibitem{Kneser1957} M.~Kneser, Klassenzahlen definiter quadratischer Formen, \emph{Arch. Math.} \textbf{8} (1957), no.~4, 241--250. doi:10.1007/BF01898782.
+\bibitem{Kneser1967} M.~Kneser, Lineare Relationen zwischen Darstellungsanzahlen quadratischer Formen, \emph{Math. Ann.} \textbf{168} (1967), 31--39.
+\bibitem{KorkineZolotarev1877} A.~Korkine and G.~Zolotareff, Sur les formes quadratiques positives, \emph{Math. Ann.} \textbf{11} (1877), no.~2, 242--292. doi:10.1007/BF01442667.
+\bibitem{MardbyRowlettRydell} G.~Mårdby, J.~Rowlett and F.~Rydell, Three's company in six dimensions: irreducible, isospectral, non-isometric flat tori, preprint, 2024. arXiv:2412.16709.
+\bibitem{Martinet2003} J.~Martinet, \emph{Perfect Lattices in Euclidean Spaces}, Grundlehren der mathematischen Wissenschaften, Springer, Berlin, 2003. doi:10.1007/978-3-662-05167-2.
+\bibitem{Milnor1964} J.~Milnor, Eigenvalues of the Laplace operator on certain manifolds, \emph{Proc. Nat. Acad. Sci. U.S.A.} \textbf{51} (1964), 542.
+\bibitem{NilssonRowlettRydell} E.~Nilsson, J.~Rowlett and F.~Rydell, The isospectral problem for flat tori from three perspectives, \emph{Bull. Amer. Math. Soc. (N.S.)} \textbf{60} (2023), no.~1, 39--83. doi:10.1090/bull/1770; arXiv:2110.09457.
+\bibitem{Schiemann1990} A.~Schiemann, Ein Beispiel positiv definiter quadratischer Formen der Dimension 4 mit gleichen Darstellungszahlen, \emph{Arch. Math. (Basel)} \textbf{54} (1990), no.~4, 372--375. doi:10.1007/BF01189584.
+\bibitem{Schiemann1997} A.~Schiemann, Ternary positive definite quadratic forms are determined by their theta series, \emph{Math. Ann.} \textbf{308} (1997), no.~3, 507--517. doi:10.1007/s002080050086.
+\bibitem{Schurmann2009} A.~Schürmann, \emph{Computational Geometry of Positive Definite Quadratic Forms: Polyhedral Reduction Theories, Algorithms, and Applications}, University Lecture Series \textbf{48}, Amer. Math. Soc., Providence, RI, 2009. doi:10.1090/ulect/048.
+\bibitem{Shiota1991} K.-i. Shiota, On theta series and the splitting of $S_2(\Gamma_0(q))$, \emph{J. Math. Kyoto Univ.} \textbf{31} (1991), no.~4, 909--930. doi:10.1215/kjm/1250519669.
+\bibitem{Voronoi1908} G.~Voronoi, Nouvelles applications des paramètres continus à la théorie des formes quadratiques. Premier mémoire: Sur quelques propriétés des formes quadratiques positives parfaites, \emph{J. Reine Angew. Math.} \textbf{133} (1908), 97--178. doi:10.1515/crll.1908.133.97.
+\end{thebibliography}
+
+\end{document}
