@@ -1,5 +1,7 @@
 # Four-dimensional lattices with a common index-two sublattice and equal theta series
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24702441.svg)](https://zenodo.org/doi/10.5281/zenodo.24702441)
+
 Preprint and exact-arithmetic verifier, version of 30 November 2026.
 Author: bigjokker.
 
@@ -109,7 +111,11 @@ To rebuild the PDF, run `tectonic -X compile main.tex` in a copy of `paper/`. Wi
 - **Feedback.** Mathematical corrections are welcome, especially on Lemma 7.3 (the passage from tied shortest vectors
   to starting faces). Appendix C of the paper lists the other steps where an independent check would be welcome.
 - **Licence.** The code is MIT-licensed. The paper, proof notes, documentation, certificates and data are available under CC BY 4.0. [Licence terms and scope](LICENSE.md)
-- **Cite as.** bigjokker (2026). *Four-dimensional lattices with a common index-two sublattice and equal theta series*. Preprint, 30 November 2026 edition. [Citation metadata](CITATION.cff)
+- **Cite as.** bigjokker (2026). *Four-dimensional lattices with a common index-two sublattice and equal theta series*. Preprint, 30 November 2026 edition. Zenodo. [doi:10.5281/zenodo.24702442](https://doi.org/10.5281/zenodo.24702442). [Citation metadata](CITATION.cff)
+  - The Zenodo record holds this edition's archive and PDF (release v2026-11-30). Cite the version DOI to pin this
+    edition, or the concept DOI for all versions:
+    - all versions: [10.5281/zenodo.24702441](https://zenodo.org/doi/10.5281/zenodo.24702441);
+    - 30 November 2026 edition: [10.5281/zenodo.24702442](https://zenodo.org/doi/10.5281/zenodo.24702442).
 
 ## Files
 
